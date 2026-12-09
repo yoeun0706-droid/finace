@@ -27,6 +27,8 @@
   - 저장소: github.com/yoeun0706-droid/finace (main). git 저장소는 myapp 폴더 안에 따로 있음
   - Vercel 프로젝트 finace-aeqe (팀 YONA, Hobby) — main 푸시 시 자동 배포
   - 운영 주소 https://finace-aeqe.vercel.app — 첫 배포 성공, `/` 200, `/api/health` 200 (키·DB 미등록 상태)
+  - Neon DB(neon-champagne-kite, Free, iad1) 생성·프로젝트 연결 → DATABASE_URL 자동 등록 (재배포 후 적용)
+  - "검색이 안 됨" 원인: Vercel에 MOLIT_SERVICE_KEY 등 API 키 미등록 → /api/trades 502. 코드 문제 아님
 
 ## 진행 중
 - 없음
