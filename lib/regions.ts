@@ -31,7 +31,7 @@ export const REGIONS: Region[] = [
 
 export const REGION_BY_CODE = new Map(REGIONS.map((r) => [r.code, r]));
 
-/** 한 번에 검색할 수 있는 최대 지역 수 [가정] — 외부 API 호출 수를 제한하기 위함 */
+/** 서버 요청 1회에 담을 수 있는 최대 지역 수. 화면은 지역마다 따로 요청하므로 사용자 선택 수에는 제한이 없다 */
 export const MAX_REGIONS = 10;
 
 export function fullName(r: Region) {

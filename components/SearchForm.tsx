@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { won } from "@/lib/format";
-import { MAX_REGIONS, REGIONS, REGION_BY_CODE } from "@/lib/regions";
+import { REGIONS, REGION_BY_CODE } from "@/lib/regions";
 import type { HouseType, SearchQuery } from "@/lib/types";
 
 export type FormValues = {
@@ -44,13 +44,18 @@ export default function SearchForm({ initial, onSearch }: { initial: FormValues;
     if (pMin > pMax) err.pyeong = "평수 범위를 확인해 주세요";
     if (!v.types.length) err.types = "주택 유형을 하나 이상 선택해 주세요";
     if (!v.regions.length) err.regions = "지역을 하나 이상 선택해 주세요";
-    else if (v.regions.length > MAX_REGIONS) err.regions = `지역은 최대 ${MAX_REGIONS}곳까지 선택할 수 있습니다`;
     setErrors(err);
     if (Object.keys(err).length) return;
     onSearch(v, { sale, jeonse, pyeongMin: pMin, pyeongMax: pMax, types: v.types, regions: v.regions });
   }
 
   const list = REGIONS.filter((r) => r.sido === sido);
+  const allOn = list.every((r) => v.regions.includes(r.code));
+  // 현재 시·도의 시군구 전체 선택 / 해제 (다른 시·도 선택은 유지)
+  const toggleAll = () => {
+    const codes = list.map((r) => r.code);
+    set("regions", allOn ? v.regions.filter((c) => !codes.includes(c)) : [...v.regions, ...codes.filter((c) => !v.regions.includes(c))]);
+  };
 
   return (
     <section>
@@ -106,6 +111,12 @@ export default function SearchForm({ initial, onSearch }: { initial: FormValues;
               </button>
             ))}
           </div>
+          <div className="chk all">
+            <label>
+              <input type="checkbox" id={`rg-all-${sido}`} checked={allOn} onChange={toggleAll} />
+              {sido} 전체 선택 ({list.length}곳)
+            </label>
+          </div>
           <div className="gu chk">
             {list.map((r) => (
               <label key={r.code}>
@@ -116,6 +127,9 @@ export default function SearchForm({ initial, onSearch }: { initial: FormValues;
           </div>
           {v.regions.length > 0 && (
             <div className="chips">
+              <button type="button" className="chip clear" onClick={() => set("regions", [])}>
+                선택 모두 지우기 ({v.regions.length}곳)
+              </button>
               {v.regions.map((c) => {
                 const r = REGION_BY_CODE.get(c)!;
                 return (
@@ -126,7 +140,7 @@ export default function SearchForm({ initial, onSearch }: { initial: FormValues;
               })}
             </div>
           )}
-          <div className="hint">최대 {MAX_REGIONS}곳까지 선택할 수 있습니다.</div>
+          <div className="hint">지역을 많이 고를수록 불러오는 시간이 길어집니다.</div>
           {errors.regions && <div className="msg">{errors.regions}</div>}
         </div>
         <button className="primary" type="submit">검색</button>

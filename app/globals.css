@@ -46,6 +46,8 @@ h3 { font-size: 16px; margin: 16px 0 8px; font-weight: 700; }
 .gu label { min-height: 36px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chip { background: var(--ptbg); color: var(--pt); border: 0; border-radius: 14px; padding: 4px 10px; font-size: 14px; cursor: pointer; }
+.all { margin-bottom: 4px; font-weight: 600; }
+.chip.clear { background: var(--bg); border: 1px solid var(--line); color: var(--mute); }
 .hint { font-size: 13px; color: var(--mute); margin-top: 6px; }
 .msg { color: var(--err); font-size: 14px; margin-top: 6px; }
 .primary { width: 100%; height: 48px; border: 0; border-radius: 6px; background: var(--pt); color: var(--bg); font-weight: 700; font-size: 17px; cursor: pointer; }
