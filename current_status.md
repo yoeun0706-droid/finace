@@ -23,11 +23,16 @@
   - 조건 입력 화면: 현재 시·도(서울 25곳 / 경기 42곳) 전체 선택·해제 체크박스, "선택 모두 지우기" 버튼
   - 지역 수 10곳 제한 삭제. 대신 결과 화면이 지역마다 /api/trades를 따로 호출(동시 4개)하고 진행률(3/25 지역) 표시 → Vercel 함수 실행 시간 제한을 넘지 않음
 
+- 2026-12-09 GitHub 업로드 + Vercel 연결
+  - 저장소: github.com/yoeun0706-droid/finace (main). git 저장소는 myapp 폴더 안에 따로 있음
+  - Vercel 프로젝트 finace-aeqe (팀 YONA, Hobby) — main 푸시 시 자동 배포
+  - 운영 주소 https://finace-aeqe.vercel.app — 첫 배포 성공, `/` 200, `/api/health` 200 (키·DB 미등록 상태)
+
 ## 진행 중
 - 없음
 
 ## 다음 할 것
-1. GitHub 저장소에 업로드 → Vercel Import
+1. (완료) GitHub 저장소에 업로드 → Vercel Import
 2. Vercel 환경변수 등록: MOLIT_SERVICE_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET, ANTHROPIC_API_KEY, (선택) DATABASE_URL — Vercel Storage에서 Neon 연결 시 자동 등록
 3. 배포 주소의 `/api/health`에서 모든 값이 true / db가 ok인지 확인
 4. 실제 검색 1회로 아래 "미해결 이슈" 확인
