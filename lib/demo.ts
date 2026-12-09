@@ -34,7 +34,10 @@ export function demoMonth(regionCode: string, type: HouseType, mode: "trade" | "
   const kind: DealKind = mode === "trade" ? "매매" : "전세";
   const year = Number(ymd.slice(0, 4));
   const month = Number(ymd.slice(4, 6));
-  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  // 이번 달이면 오늘(한국 시간)까지만 날짜를 만든다
+  const kst = new Date(Date.now() + 9 * 3600 * 1000);
+  const thisMonth = kst.getUTCFullYear() === year && kst.getUTCMonth() + 1 === month;
+  const lastDay = thisMonth ? kst.getUTCDate() : new Date(Date.UTC(year, month, 0)).getUTCDate();
   const count = 4 + Math.floor(rand() * 5);
   const base = basePrice(regionCode) * (type === "오피스텔" ? 0.4 : 1) * (kind === "전세" ? 0.55 : 1);
   const out: Trade[] = [];
