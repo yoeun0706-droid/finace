@@ -85,6 +85,7 @@ tr.click:hover td { background: var(--soft); }
 .src li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; }
 .src a { color: var(--ink); }
 .src span { color: var(--mute); font-size: 14px; white-space: nowrap; }
+.demo { border: 1px solid var(--pt); background: var(--ptbg); color: var(--pt); border-radius: 6px; padding: 8px 12px; font-size: 14px; margin-bottom: 16px; }
 .note { font-size: 13px; color: var(--mute); margin-top: 12px; }
 .muted { font-size: 14px; color: var(--mute); margin: 0; }
 

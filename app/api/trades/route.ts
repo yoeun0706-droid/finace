@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { MissingEnvError } from "@/lib/env";
+import { demoMonth } from "@/lib/demo";
+import { MissingEnvError, getEnv } from "@/lib/env";
 import { recentMonths } from "@/lib/format";
 import { fetchMonth } from "@/lib/molit";
 import { MAX_REGIONS, REGION_BY_CODE } from "@/lib/regions";
@@ -60,11 +61,14 @@ export async function POST(req: Request) {
   if (q.jeonse) modes.push("rent");
 
   const months = recentMonths(MONTHS);
+  // 국토부 키가 없으면 예시 데이터로 화면 흐름을 보여준다 (PRD 4장 예시 데이터 모드)
+  const demo = !getEnv("MOLIT_SERVICE_KEY");
+  const fetcher = demo ? async (...a: Parameters<typeof demoMonth>) => demoMonth(...a) : fetchMonth;
   const jobs: { region: string; run: () => Promise<Trade[]> }[] = [];
   for (const region of q.regions)
     for (const type of q.types)
       for (const mode of modes)
-        for (const ymd of months) jobs.push({ region, run: () => fetchMonth(region, type, mode, ymd) });
+        for (const ymd of months) jobs.push({ region, run: () => fetcher(region, type, mode, ymd) });
 
   const settled = await runLimited(jobs.map((j) => j.run), CONCURRENCY);
 
@@ -89,6 +93,6 @@ export async function POST(req: Request) {
     .filter((t) => (t.kind === "매매" ? q.sale !== null && t.price <= q.sale : q.jeonse !== null && t.price <= q.jeonse))
     .sort((a, b) => b.date.localeCompare(a.date));
 
-  const res: TradesResponse = { trades, failedRegions: [...failed] };
+  const res: TradesResponse = { trades, failedRegions: [...failed], ...(demo && { demo: true }) };
   return NextResponse.json(res);
 }

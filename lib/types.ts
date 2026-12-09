@@ -26,6 +26,7 @@ export type SearchQuery = {
 export type TradesResponse = {
   trades: Trade[];
   failedRegions: string[]; // 일부 지역 조회 실패 시 지역코드
+  demo?: boolean; // API 키가 없어 예시 데이터를 보여주는 중
 };
 
 export type Article = { title: string; link: string; source: string; date: string };
@@ -35,4 +36,5 @@ export type IssuesResponse = {
   summary: string[] | null; // 3줄 요약. 뉴스가 없거나 요약 실패면 null
   summaryError: boolean;
   articles: Article[];
+  demo?: boolean; // API 키가 없어 예시 데이터를 보여주는 중
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { DEMO_NOTICE } from "@/lib/demo";
 import { won } from "@/lib/format";
 import { REGION_BY_CODE } from "@/lib/regions";
 import type { DealKind, SearchQuery, TradesResponse } from "@/lib/types";
@@ -44,6 +45,7 @@ export default function Results({ query, onEdit }: { query: SearchQuery; onEdit:
       setState({ status: "loading", done, total });
       const trades: TradesResponse["trades"] = [];
       const failed: string[] = [];
+      let demo = false;
       let next = 0;
       async function worker() {
         while (next < total) {
@@ -59,6 +61,7 @@ export default function Results({ query, onEdit }: { query: SearchQuery; onEdit:
             const body = (await res.json()) as TradesResponse;
             trades.push(...body.trades);
             failed.push(...body.failedRegions);
+            if (body.demo) demo = true;
           } catch (e) {
             if ((e as Error).name === "AbortError") throw e;
             failed.push(code);
@@ -77,7 +80,7 @@ export default function Results({ query, onEdit }: { query: SearchQuery; onEdit:
         return;
       }
       trades.sort((a, b) => b.date.localeCompare(a.date));
-      setState({ status: "done", data: { trades, failedRegions: failed } });
+      setState({ status: "done", data: { trades, failedRegions: failed, demo } });
     },
     [query],
   );
@@ -127,6 +130,7 @@ export default function Results({ query, onEdit }: { query: SearchQuery; onEdit:
         <button role="tab" aria-selected={tab === 1} onClick={() => setTab(1)}>매물 목록</button>
         <button role="tab" aria-selected={tab === 2} onClick={() => setTab(2)}>시세·이슈</button>
       </div>
+      {state.status === "done" && state.data.demo && <div className="demo" role="note">{DEMO_NOTICE}</div>}
       {body}
       <p className="note">출처: 국토교통부 실거래가 공개시스템(최근 3개월), 네이버 뉴스. 매물 목록은 실제 거래된 기록이며 현재 매물과 다를 수 있습니다.</p>
     </section>

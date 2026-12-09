@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { cacheGet, cacheSet } from "@/lib/db";
+import { demoSummary } from "@/lib/demo";
+import { getEnv } from "@/lib/env";
 import { searchNews } from "@/lib/news";
 import { REGION_BY_CODE, fullName } from "@/lib/regions";
 import { summarizeIssues } from "@/lib/summary";
@@ -15,6 +17,11 @@ export async function GET(req: Request) {
   const region = REGION_BY_CODE.get(code);
   if (!region) return NextResponse.json({ error: "지역을 확인해 주세요" }, { status: 400 });
   const name = fullName(region);
+
+  // 네이버 뉴스 키가 없으면 예시 안내 3줄 (PRD 4장 예시 데이터 모드)
+  if (!getEnv("NAVER_CLIENT_ID") || !getEnv("NAVER_CLIENT_SECRET")) {
+    return NextResponse.json({ region: name, summary: demoSummary(name), summaryError: false, articles: [], demo: true } satisfies IssuesResponse);
+  }
 
   const cached = await cacheGet<IssuesResponse>("issue_cache", name, CACHE_HOURS);
   if (cached) return NextResponse.json(cached);

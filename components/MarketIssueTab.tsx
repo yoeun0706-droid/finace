@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { DEMO_NOTICE } from "@/lib/demo";
 import { won } from "@/lib/format";
 import { REGION_BY_CODE } from "@/lib/regions";
 import { average, countByRegion } from "@/lib/stats";
@@ -85,6 +86,17 @@ export default function MarketIssueTab({ query, trades, picked, onPick }: Props)
 }
 
 function IssueBody({ data, onRetry }: { data: IssuesResponse; onRetry: () => void }) {
+  if (data.demo)
+    return (
+      <>
+        <div className="demo" role="note">{DEMO_NOTICE}</div>
+        <ol>
+          {(data.summary ?? []).map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
+        </ol>
+      </>
+    );
   if (!data.articles.length) return <p className="muted">최근 이 지역 부동산 뉴스가 없습니다</p>;
   return (
     <>
